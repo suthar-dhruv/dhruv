@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Office Report Card — Generator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <!-- Left Card -->
+    <div class="card">
+      <header>
+        <h1>Office Report Card — Fill Details</h1>
+        <div style="font-size:12px;color:var(--muted)">Auto-generate PDF</div>
+      </header>
+
+      <div class="form-grid" style="margin-top:16px">
+        <div>
+          <label>Company Name</label>
+          <input id="company" value="Nova Staffs" disabled />
+        </div>
+        <div>
+          <label>Owner</label>
+          <input id="owner" value="Gaurang Suthar" disabled />
+        </div>
+        <div>
+          <label>Employee Name</label>
+          <input id="name" placeholder="Your full name" value="" />
+        </div>
+        <div>
+          <label>Department / Team</label>
+          <select id="dept">
+            <option value="Marketing">Marketing</option>
+            <option value="Sales">Sales</option>
+            <option value="BDE (Lead Generation)">BDE (Lead Generation)</option>
+          </select>
+        </div>
+        <div>
+          <label>Reporting Month</label>
+          <input id="month" placeholder="e.g., August 2025" />
+        </div>
+      </div>
+
+      <div class="form-grid" style="margin-top:12px">
+        <div>
+          <label>Total Working Days</label>
+          <input id="workingDays" type="number" min="0" value="22" />
+        </div>
+        <div>
+          <label>Present Days</label>
+          <input id="presentDays" type="number" min="0" value="21" />
+        </div>
+        <div style="grid-column:1 / -1">
+          <label>Summary / Key Tasks Completed</label>
+          <textarea id="summary" placeholder="Brief summary of main work done this month"></textarea>
+        </div>
+      </div>
+
+      <div class="tasks">
+        <label>Main Tasks (add multiple)</label>
+        <div id="tasksContainer"></div>
+        <div class="buttons">
+          <button id="addTask">+ Add Task</button>
+          <button class="secondary" id="clearTasks">Clear Tasks</button>
+        </div>
+      </div>
+
+      <div style="margin-top:14px;display:flex;gap:8px;justify-content:flex-end">
+        <button id="generate">Generate PDF</button>
+        <button class="secondary" id="previewBtn">Preview</button>
+      </div>
+    </div>
+
+    <!-- Right Card (Preview) -->
+    <div class="card">
+      <h3 style="margin-top:0">Live Preview (what will be in the PDF)</h3>
+      <div id="reportHolder">
+        <div id="reportPreview">
+          <header>
+            <h2>Report Card</h2>
+            <div class="meta">Month: <span id="pvMonth">-</span></div>
+          </header>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">
+            <div>
+              <div style="font-weight:700" id="pvCompany">-</div>
+              <div class="meta" id="pvOwner">-</div>
+              <div style="font-weight:700" id="pvName">-</div>
+              <div class="meta" id="pvDept">-</div>
+            </div>
+            <div style="text-align:right">
+              <div class="meta">Generated on: <span id="pvDate"></span></div>
+            </div>
+          </div>
+
+          <div class="section">
+            <div style="font-weight:700">Summary</div>
+            <div id="pvSummary" style="margin-top:6px;color:#334155">-</div>
+          </div>
+
+          <div class="section">
+            <div style="font-weight:700">KPIs</div>
+            <div class="kpi">
+              <div>
+                <div style="font-size:20px;font-weight:700" id="pvWorking">-</div>
+                <div class="meta">Working Days</div>
+              </div>
+              <div>
+                <div style="font-size:20px;font-weight:700" id="pvPresent">-</div>
+                <div class="meta">Present Days</div>
+              </div>
+              <div>
+                <div style="font-size:20px;font-weight:700" id="pvProd">-</div>
+                <div class="meta">Productivity %</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section">
+            <div style="font-weight:700">Tasks</div>
+            <div id="pvTasks" class="tasks-list">
+              <div class="task-item">No tasks added</div>
+            </div>
+          </div>
+
+          <div class="footer-notes">This month total tasks: 
+            <span id="pvTaskCount">0</span>, Completed: <span id="pvTaskDone">0</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.3/html2pdf.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
